@@ -21,8 +21,7 @@ jobs:
             -H 'Accept: application/vnd.github.v3.raw' \
             -s \
             --retry 5 \
-            -L https://api.github.com/repos/shopiqo/github-workflows/main/.github/labels.yml >
-            labels.yml
+            -L https://api.github.com/repos/shopiqo/github-workflows/main/.github/labels.yml > labels.yml
 
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
