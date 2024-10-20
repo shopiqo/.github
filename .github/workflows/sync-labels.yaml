@@ -4,9 +4,10 @@ on:
     branches:
       - main
     paths:
-      - .github/labels.yml
+      - .github/sync-labels.yml
+      - sync.yml
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "30 5,17 * * *"
   workflow_call:
   workflow_dispatch:
 
