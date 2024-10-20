@@ -30,3 +30,11 @@
 - description: Improvements or additions to documentation
   name: documentation
   color: 0075ca
+
+- description: This will not be worked on
+  name: wontfix
+  color: ffffff
+
+- description: This doesn't seem right
+  name: invalid
+  color: e4e669
