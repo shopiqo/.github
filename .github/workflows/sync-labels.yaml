@@ -14,13 +14,18 @@ jobs:
   build:
     runs-on: [self-hosted, ubuntu-latest]
     steps:
-      - run: ls -lah .
+      - run: ls -lah ${{ github.workspace }}
       - name: ⤵️ Download latest labels definitions
         run: |
+          file=https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml
           curl -s --retry 5 \
-            -L https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml > .github/labels.yml
-      - run: cat .github/labels.yml
+            -L $file > ${{ github.workspace }}/labels.yml
+            
+      - run: cat ${{ github.workspace }}/labels.yml
+      
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          manifest: ${{ github.workspace }}/labels.yml
