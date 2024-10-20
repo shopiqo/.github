@@ -1,0 +1,28 @@
+name: Sync labels
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/labels.yml
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: [self-hosted, ubuntu-latest]
+    steps:
+      - name: ⤵️ Download latest labels definitions
+        run: |
+          curl -s --retry 5 \
+            "https://raw.githubusercontent.com/shopiqo/workflows/main/.github/labels.yml" \
+            > labels.yml
+
+      - name: 🚀 Run Label Syncer
+        uses: micnncim/action-label-syncer@v1.3.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          manifest: labels.yml
