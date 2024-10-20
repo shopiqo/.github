@@ -17,11 +17,9 @@ jobs:
       - name: ⤵️ Download latest labels definitions
         run: |
           curl -s --retry 5 \
-            -L https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml > ${{ github.workspace }}/labels.yml
-      - run: cat ${{ github.workspace }}/labels.yml
+            -L https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml > .github/labels.yml
+      - run: cat .github/labels.yml
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          manifest: ${{ github.workspace }}/labels.yml
