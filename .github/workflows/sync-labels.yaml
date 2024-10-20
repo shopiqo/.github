@@ -19,6 +19,7 @@ jobs:
         run: |
           curl -s --retry 5 \
             -L https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml > labels.yml
+          cat labels.yml
 
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
