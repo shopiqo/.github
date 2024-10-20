@@ -17,7 +17,7 @@ jobs:
       - name: ⤵️ Download latest labels definitions
         run: |
           curl -s --retry 5 \
-            "https://raw.githubusercontent.com/shopiqo/github-workflows/main/.github/labels.yml" \
+            "https://raw.githubusercontent.com/shopiqo/github-workflows/refs/heads/main/.github/labels.yml?token=${{ secrets.GITHUB_TOKEN }} \
             > labels.yml
 
       - name: 🚀 Run Label Syncer
