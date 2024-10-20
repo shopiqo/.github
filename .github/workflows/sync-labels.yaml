@@ -23,6 +23,8 @@ jobs:
             --retry 5 \
             -L https://api.github.com/repos/shopiqo/github-workflows/main/.github/labels.yml > labels.yml
 
+          cat labels.yml
+
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
         env:
