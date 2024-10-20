@@ -14,6 +14,7 @@ jobs:
   build:
     runs-on: [self-hosted, ubuntu-latest]
     steps:
+      - run: ls -lah .
       - name: ⤵️ Download latest labels definitions
         run: |
           curl -s --retry 5 \
