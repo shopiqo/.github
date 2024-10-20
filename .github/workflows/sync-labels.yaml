@@ -5,7 +5,6 @@ on:
       - main
     paths:
       - .github/workflows/sync-labels.yaml
-      - .github/labels.yml
   schedule:
     - cron: "30 5,17 * * *"
   workflow_call:
@@ -18,12 +17,11 @@ jobs:
       - name: ⤵️ Download latest labels definitions
         run: |
           curl -s --retry 5 \
-            -L https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml > labels.yml
-          cat labels.yml
+            -L https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml > ${{ github.workspace }}/labels.yml
 
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          manifest: labels.yml
+          manifest: ${{ github.workspace }}/labels.yml
