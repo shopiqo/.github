@@ -38,3 +38,11 @@
 - description: This doesn't seem right
   name: invalid
   color: e4e669
+
+- description: Pull requests that update Docker code
+  name: docker
+  color: 21ceff
+
+- description: Pull requests that update Javascript code
+  name: javascript
+  color: 168700
