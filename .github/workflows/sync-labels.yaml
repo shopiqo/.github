@@ -16,11 +16,11 @@ jobs:
     name: Sync labels
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.2.1
         with:
           sparse-checkout: .github/labels.yml
 
-      - uses: EndBug/label-sync@v2
+      - uses: EndBug/label-sync@v2.3.3
         with:
           # If you want to use a config file, you can put its path or URL here, multiple files are also allowed (more info in the paragraphs below)
           config-file: .github/labels.yml
@@ -38,7 +38,7 @@ jobs:
           # request-token: ${{ secrets.YOUR_OWN_SECRET }}
 
           # If you want to delete any additional label, set this to true
-          delete-other-labels: false
+          delete-other-labels: true
 
           # If you want the action just to show you the preview of the changes, without actually editing the labels, set this to true
           dry-run: false
