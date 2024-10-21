@@ -1,15 +1,30 @@
 name: Sync labels
+
 on:
   workflow_call:
+    inputs:
+      runs-on:
+        description: "Overrides job runs-on setting (json-encoded list)"
+        type: string
+        required: false
+        default: '["self-hosted", "ubuntu-latest"]'
+      config-file:
+        type: string
+        required: false
+        default: |
+          https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
+          .github/labels.yml
+      delete-other-labels:
+        type: boolean
+        required: false
+        default: true
 
 jobs:
-  labels:
-    runs-on: [self-hosted, ubuntu-latest]
+  label-sync:
+    runs-on: ${{ inputs.runs-on }}
     steps:
       # @link https://github.com/EndBug/label-sync/tree/v2.3.3
       - uses: EndBug/label-sync@v2.3.3
         with:
-          config-file: |
-            https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
-            .github/labels.yml
-          delete-other-labels: true
+          config-file: ${{ inputs.config-file }}
+          delete-other-labels: ${{ inputs.delete-other-labels }}
