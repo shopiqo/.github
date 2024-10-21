@@ -11,22 +11,22 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  labels:
+    name: ♻️ Sync labels
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
-      - name: ⤵️ Download latest labels definitions
-        run: |
-          file=https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yaml
-          curl -s --retry 5 \
-            -L $file > .github/labels.yml
-            
-      - run: cat .github/labels.yml
-      
+
+      - run: |
+          echo "> Creating config (${{ github.job }}.yaml)..."
+          cat .github/labels/common.yaml >> ${{ github.job }}.yaml
+          echo "> Created config:"
+          cat ${{ github.job }}.yaml
+
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1.3.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          manifest: .github/labels.yml
+          manifest: ${{ github.job }}.yaml
+          prune: false
