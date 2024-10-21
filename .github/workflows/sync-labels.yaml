@@ -1,49 +1,35 @@
 name: Sync labels
 on:
   workflow_call:
-#     inputs:
-#       config-file:
-#         type: string
-#         description: 'The action to perform'
-#         required: true
-#         default: |
-#           https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
-#           .github/labels.yml
-
-# permissions:
-#   contents: write
-#   actions: write
+    inputs:
+      config-file:
+        type: string
+        description: 'The action to perform'
+        required: true
+        default: |
+          https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
+          .github/labels.yml
 
 jobs:
   labels:
     name: Sync labels
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ubuntu-latest]
     steps:
-      - run: echo "Hello world"
-      # - uses: EndBug/label-sync@v2.3.3
-      #   with:
-      #     # If you want to use a config file, you can put its path or URL here, multiple files are also allowed (more info in the paragraphs below)
-      #     config-file: ${{ github.event.inputs.config-file }}
+      - uses: EndBug/label-sync@v2.3.3
+        with:
+          config-file: ${{ github.event.inputs.config-file }}
 
-      #     # as URL:
-      #     # config-file: https://raw.githubusercontent.com/EndBug/labels/main/labels.yml
-      #     # as multiple:
-      #     # config-file: |
-      #     #   https://raw.githubusercontent.com/EndBug/labels/main/labels.yml
-      #     #   .github/labels.yml
+          # If you want to use a source repo, you can put is name here (only the owner/repo format is accepted)
+          # source-repo: owner/repo
 
-      #     # If you want to use a source repo, you can put is name here (only the owner/repo format is accepted)
-      #     # source-repo: owner/repo
+          # If you're using a private source repo or a URL that needs an 'Authorization' header, you'll need to add a custom token for the action to read it
+          # request-token: ${{ secrets.YOUR_OWN_SECRET }}
 
-      #     # If you're using a private source repo or a URL that needs an 'Authorization' header, you'll need to add a custom token for the action to read it
-      #     # request-token: ${{ secrets.YOUR_OWN_SECRET }}
+          # If you want to delete any additional label, set this to true
+          delete-other-labels: true
 
-      #     # If you want to delete any additional label, set this to true
-      #     delete-other-labels: true
+          # If you want the action just to show you the preview of the changes, without actually editing the labels, set this to true
+          dry-run: false
 
-      #     # If you want the action just to show you the preview of the changes, without actually editing the labels, set this to true
-      #     dry-run: false
-
-      #     # You can change the token used to change the labels, this is the default one
-      #     token: ${{ secrets.GITHUB_TOKEN }}
-
+          # You can change the token used to change the labels, this is the default one
+          token: ${{ secrets.GITHUB_TOKEN }}
