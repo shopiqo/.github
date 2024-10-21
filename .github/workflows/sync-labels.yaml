@@ -18,11 +18,21 @@ on:
         type: boolean
         required: false
         default: true
+      debug:
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   label-sync:
     runs-on: ${{ inputs.runs-on }}
     steps:
+      - run: |
+          echo ${{ inputs.runs-on }}
+          echo ${{ inputs.config-file }}
+          echo ${{ inputs.delete-other-labels }}
+        if: ${{ inputs.debug == true }}
+
       # @link https://github.com/EndBug/label-sync/tree/v2.3.3
       - uses: EndBug/label-sync@v2.3.3
         with:
