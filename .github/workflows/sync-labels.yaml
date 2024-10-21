@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: "30 5,17 * * *"
   workflow_call:
+    inputs:
+      config-path:
+        required: true
+        type: string
+        default: '.github/labels.yml'
   workflow_dispatch:
 
 jobs:
@@ -24,7 +29,7 @@ jobs:
       - uses: EndBug/label-sync@v2.3.3
         with:
           # If you want to use a config file, you can put its path or URL here, multiple files are also allowed (more info in the paragraphs below)
-          config-file: .github/labels.yml
+          config-file: ${{ inputs.config-path }}
           # as URL:
           # config-file: https://raw.githubusercontent.com/EndBug/labels/main/labels.yml
           # as multiple:
