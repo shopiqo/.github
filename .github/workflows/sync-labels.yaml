@@ -1,4 +1,4 @@
-name: Sync labels
+name: Sync issue labels
 
 on:
   workflow_call:
@@ -13,15 +13,10 @@ on:
         required: false
         default: |
           https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
-          .github/labels.yml
       delete-other-labels:
         type: boolean
         required: false
         default: true
-      debug:
-        type: boolean
-        required: false
-        default: false
 
 jobs:
   label-sync:
