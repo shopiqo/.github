@@ -12,7 +12,7 @@ on:
 
 jobs:
   build:
-    runs-on: [self-hosted, ubuntu-latest]
+    runs-on: ubuntu-latest
     steps:
       - run: ls -lah ${{ github.workspace }}
       - name: ⤵️ Download latest labels definitions
