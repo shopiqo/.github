@@ -1,35 +1,15 @@
 name: Sync labels
 on:
   workflow_call:
-    inputs:
-      config-file:
-        type: string
-        description: 'The action to perform'
-        required: false
-        default: |
-          https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
-          .github/labels.yml
 
 jobs:
   labels:
-    name: Sync labels
     runs-on: [self-hosted, ubuntu-latest]
     steps:
+      # @link https://github.com/EndBug/label-sync/tree/v2.3.3
       - uses: EndBug/label-sync@v2.3.3
         with:
-          config-file: ${{ github.event.inputs.config-file }}
-
-          # If you want to use a source repo, you can put is name here (only the owner/repo format is accepted)
-          # source-repo: owner/repo
-
-          # If you're using a private source repo or a URL that needs an 'Authorization' header, you'll need to add a custom token for the action to read it
-          # request-token: ${{ secrets.YOUR_OWN_SECRET }}
-
-          # If you want to delete any additional label, set this to true
+          config-file: |
+            https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
+            .github/labels.yml
           delete-other-labels: true
-
-          # If you want the action just to show you the preview of the changes, without actually editing the labels, set this to true
-          dry-run: false
-
-          # You can change the token used to change the labels, this is the default one
-          token: ${{ secrets.GITHUB_TOKEN }}
