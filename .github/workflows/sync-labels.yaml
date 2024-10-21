@@ -13,11 +13,10 @@ on:
 
 jobs:
   labels:
-    name: ♻️ Sync labels
+    name: Sync labels
     runs-on: ubuntu-latest
     steps:
-      - name: ⤵️ Check out code from GitHub
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           sparse-checkout: .github/labels.yml
 
