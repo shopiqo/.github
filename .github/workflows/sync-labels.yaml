@@ -15,6 +15,11 @@ on:
         type: string
         default: '.github/labels.yml'
   workflow_dispatch:
+    inputs:
+      config-path:
+        required: true
+        type: string
+        default: '.github/labels.yml'
 
 jobs:
   labels:
