@@ -5,7 +5,7 @@ on:
       config-file:
         type: string
         description: 'The action to perform'
-        required: true
+        required: false
         default: |
           https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
           .github/labels.yml
