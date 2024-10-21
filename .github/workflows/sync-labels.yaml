@@ -18,6 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4.2.1
         with:
+          repository: 'shopiqo/labels'
           sparse-checkout: .github/labels.yml
 
       - uses: EndBug/label-sync@v2.3.3
