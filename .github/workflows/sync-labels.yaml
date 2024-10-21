@@ -19,11 +19,12 @@ jobs:
       - uses: actions/checkout@v4.2.1
         with:
           repository: 'shopiqo/labels'
+          path: .github
 
       - uses: EndBug/label-sync@v2.3.3
         with:
           # If you want to use a config file, you can put its path or URL here, multiple files are also allowed (more info in the paragraphs below)
-          config-file: labels.yml
+          config-file: .github/labels.yml
           # as URL:
           # config-file: https://raw.githubusercontent.com/EndBug/labels/main/labels.yml
           # as multiple:
