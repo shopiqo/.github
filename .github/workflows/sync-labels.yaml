@@ -7,7 +7,7 @@ on:
         description: "Overrides job runs-on setting (json-encoded list)"
         type: string
         required: false
-        default: '[ubuntu-latest]'
+        default: '["self-hosted", "ubuntu-latest"]'
       config-file:
         type: string
         required: false
@@ -25,7 +25,7 @@ on:
 
 jobs:
   label-sync:
-    runs-on: ${{ inputs.runs-on }}
+    runs-on: ${{ fromJSON(inputs.runs-on) }}
     steps:
       # @link https://github.com/EndBug/label-sync/tree/v2.3.3
       - uses: EndBug/label-sync@v2.3.3
