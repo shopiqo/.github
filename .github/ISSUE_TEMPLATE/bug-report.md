@@ -7,7 +7,7 @@ assignees: igor-ermentraut
 
 ---
 
-- [ ] I have read [Creating new issues](./wiki/How-To's#creating-new-issues) and have done my best to follow them.
+- [ ] I have read [Creating new issues](../../wiki/How-To's#creating-new-issues) and have done my best to follow them.
 
 **Problem**:
 We are experiencing data loss in the production environment. Users are reporting missing data after the latest update.
