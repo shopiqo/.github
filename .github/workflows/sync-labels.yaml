@@ -1,15 +1,18 @@
 name: Sync labels
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/sync-labels.yaml
-      - .github/labels.yml
-  schedule:
-    - cron: "30 5,17 * * *"
   workflow_call:
-  workflow_dispatch:
+    inputs:
+      config-file:
+        type: string
+        description: 'The action to perform'
+        required: true
+        default: |
+          https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
+          .github/labels.yml
+
+permissions:
+  contents: write
+  actions: write
 
 jobs:
   labels:
@@ -19,9 +22,7 @@ jobs:
       - uses: EndBug/label-sync@v2.3.3
         with:
           # If you want to use a config file, you can put its path or URL here, multiple files are also allowed (more info in the paragraphs below)
-          config-file: |
-            https://raw.githubusercontent.com/shopiqo/labels/refs/heads/main/labels.yml
-            .github/labels.yml
+          config-file: ${{ github.event.inputs.config-file }}
 
           # as URL:
           # config-file: https://raw.githubusercontent.com/EndBug/labels/main/labels.yml
