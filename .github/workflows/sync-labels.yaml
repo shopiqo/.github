@@ -5,6 +5,7 @@ on:
       - main
     paths:
       - .github/workflows/sync-labels.yaml
+      - .github/labels.yml
   schedule:
     - cron: "30 5,17 * * *"
   workflow_call:
@@ -15,19 +16,12 @@ jobs:
     name: ♻️ Sync labels
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - run: |
-          set -xe
-          echo "> Creating config (${{ github.job }}.yaml)..."
-          cat .github/labels/common.yaml >> ${{ github.job }}.yaml
-          echo "> Created config:"
-          cat ${{ github.job }}.yaml
+      - name: ⤵️ Check out code from GitHub
+        uses: actions/checkout@v4
 
       - name: 🚀 Run Label Syncer
         uses: micnncim/action-label-syncer@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          manifest: ${{ github.job }}.yaml
           prune: false
