@@ -88,26 +88,6 @@
 
 ---
 
-## Selected Open-Source Repositories
-
-We actively maintain developer tools, CI/CD actions, Docker utilities, and e-commerce testing blueprints for the community:
-
-| Category | Repository | Description |
-| --- | --- | --- |
-| **E-Commerce &amp; QA** | [**`e2e-testsuite-platform`**](https://github.com/shopiqo/e2e-testsuite-platform) | End-to-end platform test suite for Shopware 6 using Cypress |
-| **E-Commerce &amp; QA** | [**`sw-cypress`**](https://github.com/shopiqo/sw-cypress) | Blueprint project for implementing Shopware 6 E2E tests with Cypress |
-| **E-Commerce &amp; QA** | [**`docker-shopware-phpstan`**](https://github.com/shopiqo/docker-shopware-phpstan) | Dockerized PHPStan static analysis setup for Shopware projects |
-| **E-Commerce &amp; QA** | [**`docker-shopware-ecs`**](https://github.com/shopiqo/docker-shopware-ecs) | Dockerized Easy Coding Standard (ECS) runner for Shopware projects |
-| **CI/CD &amp; Linting** | [**`github-action-phplint`**](https://github.com/shopiqo/github-action-phplint) | GitHub Action to run PHPLint on pull requests |
-| **CI/CD &amp; Linting** | [**`docker-phplint`**](https://github.com/shopiqo/docker-phplint) | Lightweight Alpine-based Docker image for `phplint` in CI pipelines |
-| **CI/CD &amp; Linting** | [**`xmllint-action`**](https://github.com/shopiqo/xmllint-action) | GitHub Action for XML validation with `xmllint` |
-| **API Clients &amp; Tools** | [**`akeneo-php-api-client`**](https://github.com/shopiqo/akeneo-php-api-client) | PHP API client for Akeneo PIM |
-| **API Clients &amp; Tools** | [**`gitea-php-api-client`**](https://github.com/shopiqo/gitea-php-api-client) | PHP API client for Gitea |
-| **API Clients &amp; Tools** | [**`bigbuy-oas`**](https://github.com/shopiqo/bigbuy-oas) | OpenAPI specification for the BigBuy API |
-| **Media &amp; Microservices** | [**`flyimg`**](https://github.com/shopiqo/flyimg) | Dockerized on-the-fly image resizing, cropping &amp; WebP/MozJPEG optimization service |
-
----
-
 ## Security &amp; Contact
 
 - **Security Disclosures:** Please report vulnerabilities responsibly to [security@shopiqo.com](mailto:security@shopiqo.com) · [Security Policy](https://www.shopiqo.com/en-us/security/)
