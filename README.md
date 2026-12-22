@@ -9,6 +9,6 @@ Organization-wide public profile, community health files, and reusable GitHub Ac
 
 ## Contact
 
-- General &amp; Business Inquiries: [info@shopiqo.com](mailto:hello@shopiqo.com)
+- General &amp; Business Inquiries: [hello@shopiqo.com](mailto:hello@shopiqo.com)
 - Security Reports: [security@shopiqo.com](mailto:security@shopiqo.com)
 - Privacy &amp; Legal: [Privacy Policy](https://www.shopiqo.com/en-us/privacy-policy/) · [Imprint](https://www.shopiqo.com/en-us/imprint/)
