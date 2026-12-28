@@ -91,7 +91,7 @@
 ## Security &amp; Contact
 
 - **Security Disclosures:** Please report vulnerabilities responsibly to [security@shopiqo.com](mailto:security@shopiqo.com) · [Security Policy](https://www.shopiqo.com/en-us/security/)
-- **General &amp; Business Inquiries:** [info@shopiqo.com](mailto:info@shopiqo.com) · [shopiqo.com/contact](https://www.shopiqo.com/en-us/contact/)
+- **General &amp; Business Inquiries:** [hello@shopiqo.com](mailto:hello@shopiqo.com) · [shopiqo.com/contact](https://www.shopiqo.com/en-us/contact/)
 - **System Status:** [status.shopiqo.com](https://status.shopiqo.com)
 - **Legal &amp; Privacy:** [Privacy Policy](https://www.shopiqo.com/en-us/privacy-policy/) · [Imprint](https://www.shopiqo.com/en-us/imprint/) · [Terms of Use](https://www.shopiqo.com/en-us/terms-of-use/)
 
